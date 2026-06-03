@@ -61,7 +61,7 @@ Groupie Tracker is a web application that fetches data from an external API abou
 ## Technical Requirements
 
 - Backend: Go (standard packages only)
-- Frontend: HTML + CSS
+- Frontend: HTML + CSS + JavaScript
 - Communication: HTTP (GET requests to the API)
 - Error Handling: HTTP 404 and 500 pages
 - Stability: No crashes under any circumstance
@@ -102,3 +102,39 @@ The project passes the audit when:
 - The server handles 500 errors
 - The site never crashes
 - Client-server communication is well established
+
+---
+
+## Project Structure
+
+```
+groupie-tracker/
+├── main.go
+├── go.mod
+├── handlers/
+│   ├── handlers.go
+│   └── handlers_test.go
+├── models/
+│   ├── models.go
+│   └── models_test.go
+├── api/
+│   ├── client.go
+│   └── client_test.go
+├── templates/
+│   ├── index.html
+│   ├── artist.html
+│   ├── 404.html
+│   └── 500.html
+└── static/
+    ├── css/
+    │   └── style.css
+    ├── js/
+    │   └── main.js
+    └── images/
+```
+
+- `handlers/` — server logic for each route
+- `models/` — Go structs for API data
+- `api/` — fetching and parsing data from the external API
+- `templates/` — HTML pages
+- `static/` — CSS, JavaScript, and images
