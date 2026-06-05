@@ -9,7 +9,7 @@ import (
 	"groupie-tracker/models"
 )
 
-const baseURL = "https://groupietrackers.herokuapp.com/api"
+var baseURL = "https://groupietrackers.herokuapp.com/api"
 
 func GetArtists() ([]models.Artist, error) {
 	var artists []models.Artist
