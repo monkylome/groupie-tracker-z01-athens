@@ -1,4 +1,4 @@
-// Package api will contain the HTTP client for the Groupie Tracker API.
+// Package api handles all communication with the Groupie Tracker external API.
 package api
 
 import (
@@ -9,6 +9,7 @@ import (
 	"groupie-tracker/models"
 )
 
+// baseURL is a var (not const) so tests can swap it with a fake server.
 var baseURL = "https://groupietrackers.herokuapp.com/api"
 
 func GetArtists() ([]models.Artist, error) {
@@ -35,6 +36,7 @@ func GetRelations() (models.RelationsResponse, error) {
 	return response, err
 }
 
+// fetch makes a GET request to url and decodes the JSON response into target.
 func fetch(url string, target any) error {
 	resp, err := http.Get(url)
 	if err != nil {
