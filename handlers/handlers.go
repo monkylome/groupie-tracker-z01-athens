@@ -1,8 +1,11 @@
 package handlers
 
 import (
+	"encoding/json"
 	"html/template"
 	"net/http"
+
+	"groupie-tracker/api"
 )
 
 // RegisterRoutes connects project URLs to their handlers.
@@ -23,45 +26,60 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
 		http.Error(w, "template error", http.StatusInternalServerError)
 		return
 	}
-
 	tmpl.Execute(w, nil)
 }
 
-// artistsHandler returns a simple placeholder page.
-// API data will be added in a later milestone.
+// artistsHandler fetches all artists from the API and returns them as JSON.
+// Templates will be added in Milestone 3.
 func artistsHandler(w http.ResponseWriter, r *http.Request) {
-	writeHTML(w, "Artists page")
+	artists, err := api.GetArtists()
+	if err != nil {
+		http.Error(w, "failed to fetch artists", http.StatusInternalServerError)
+		return
+	}
+	writeJSON(w, artists)
 }
 
-// locationsHandler returns a simple placeholder page.
-// API data will be added in a later milestone.
+// locationsHandler fetches all locations from the API and returns them as JSON.
+// Templates will be added in Milestone 3.
 func locationsHandler(w http.ResponseWriter, r *http.Request) {
-	writeHTML(w, "Locations page")
+	locations, err := api.GetLocations()
+	if err != nil {
+		http.Error(w, "failed to fetch locations", http.StatusInternalServerError)
+		return
+	}
+	writeJSON(w, locations)
 }
 
-// datesHandler returns a simple placeholder page.
-// API data will be added in a later milestone.
+// datesHandler fetches all dates from the API and returns them as JSON.
+// Templates will be added in Milestone 3.
 func datesHandler(w http.ResponseWriter, r *http.Request) {
-	writeHTML(w, "Dates page")
+	dates, err := api.GetDates()
+	if err != nil {
+		http.Error(w, "failed to fetch dates", http.StatusInternalServerError)
+		return
+	}
+	writeJSON(w, dates)
 }
 
-// relationHandler returns a simple placeholder page.
-// API data will be added in a later milestone.
+// relationHandler fetches all relations from the API and returns them as JSON.
+// Templates will be added in Milestone 3.
 func relationHandler(w http.ResponseWriter, r *http.Request) {
-	writeHTML(w, "Relation page")
+	relations, err := api.GetRelations()
+	if err != nil {
+		http.Error(w, "failed to fetch relations", http.StatusInternalServerError)
+		return
+	}
+	writeJSON(w, relations)
 }
 
-// writeHTML sends a small HTML response with status 200.
-// It keeps placeholder handlers short and consistent.
-func writeHTML(w http.ResponseWriter, message string) {
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	w.WriteHeader(http.StatusOK)
-	w.Write([]byte(message))
+// writeJSON encodes data as JSON and writes it to the response.
+func writeJSON(w http.ResponseWriter, data any) {
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(data)
 }
