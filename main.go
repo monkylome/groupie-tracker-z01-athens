@@ -28,4 +28,5 @@ func newServer(addr string) *http.Server {
 		Addr:    addr,
 		Handler: mux,
 	}
+
 }
