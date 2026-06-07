@@ -26,12 +26,17 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	artists, err := api.GetArtists()
+	if err != nil {
+		http.Error(w, "failed to fetch artists", http.StatusInternalServerError)
+		return
+	}
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
 		http.Error(w, "template error", http.StatusInternalServerError)
 		return
 	}
-	tmpl.Execute(w, nil)
+	tmpl.Execute(w, artists)
 }
 
 // artistsHandler fetches all artists from the API and returns them as JSON.

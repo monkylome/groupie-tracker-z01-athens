@@ -9,8 +9,18 @@
 <body>
     <main>
         <h1>Groupie Tracker</h1>
-        <p>Server Running</p>
-        <p>Milestone 1 Complete</p>
+     <!--   <p>Server Running</p>
+        <p>Milestone 1 Complete</p> -->
+        <div class="artists-grid"> 
+         {{range . }}
+          <a href="/artist/{{.Name}}">
+            <div class="card">
+                <img src="{{.Image}}" alt="{{.Image}}" />
+                <h3>{{.Name}}</h3>
+            </div>
+          </a>
+         {{ end }}
+        </div>
     </main>
     <script src="/static/js/main.js"></script>
 </body>

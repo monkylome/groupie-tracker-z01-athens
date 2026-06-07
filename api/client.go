@@ -14,39 +14,39 @@ var baseURL = "https://groupietrackers.herokuapp.com/api"
 
 func GetArtists() ([]models.Artist, error) {
 	var artists []models.Artist
-	err := fetch(baseURL+"/artists", &artists)
+	err := fetch(baseURL+"/artists", &artists) // We need "err" because func fetch produces an error. .Decode(target) also produces an error (nil = OK)
 	return artists, err
 }
 
 func GetLocations() (models.LocationsResponse, error) {
-	var response models.LocationsResponse
-	err := fetch(baseURL+"/locations", &response)
-	return response, err
+	var locations models.LocationsResponse
+	err := fetch(baseURL+"/locations", &locations)
+	return locations, err
 }
 
 func GetDates() (models.DatesResponse, error) {
-	var response models.DatesResponse
-	err := fetch(baseURL+"/dates", &response)
-	return response, err
+	var dates models.DatesResponse
+	err := fetch(baseURL+"/dates", &dates)
+	return dates, err
 }
 
 func GetRelations() (models.RelationsResponse, error) {
-	var response models.RelationsResponse
-	err := fetch(baseURL+"/relation", &response)
-	return response, err
+	var relations models.RelationsResponse
+	err := fetch(baseURL+"/relation", &relations)
+	return relations, err
 }
 
 // fetch makes a GET request to url and decodes the JSON response into target.
 func fetch(url string, target any) error {
-	resp, err := http.Get(url)
+	resp, err := http.Get(url) // Read from url
 	if err != nil {
-		return fmt.Errorf("request failed: %w", err)
+		return fmt.Errorf("request failed: %w", err) // Return error
 	}
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("unexpected status: %d", resp.StatusCode)
+		return fmt.Errorf("unexpected status: %d", resp.StatusCode) // Return error
 	}
 
-	return json.NewDecoder(resp.Body).Decode(target)
+	return json.NewDecoder(resp.Body).Decode(target) // Return error (if nil = OK (no error)), otherwise target has the values of resp.Body (API)
 }

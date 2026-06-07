@@ -3,3 +3,27 @@ body {
     margin: 40px;
     text-align: center;
 }
+
+.artists-grid {
+    background-color:rgb(29, 29, 29); 
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background-color:rgb(149, 99, 55);
+    width: auto;
+    flex-shrink: 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    border: 1px solid rgb(149, 99, 55);
+    border-radius: 5px;
+  
+}
+a {
+    color:rgb(0, 0, 0);
+    text-decoration: none;
+  }
+a:hover{
+    color:rgb(255, 255, 255);
+}
