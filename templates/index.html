@@ -12,7 +12,7 @@
         <div class="artists-grid"> 
           {{range . }}
             <a href="/artist/{{.ID}}">
-              <div class="card" data-artist-id="/artist/{{.ID}}">
+              <div class="card" data-artist-id="{{.ID}}" data-members='{{range .Members}}"{{.}}",{{end}}'>
                 <div class="card-left">
                   <img src="{{.Image}}" alt="{{.Name}}" />
                   <h3>{{.Name}}</h3>

@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"encoding/json"
+	"fmt"
 	"html/template"
 	"net/http"
 
@@ -28,9 +29,10 @@ func cacheAPI() error {
 // main.go calls this once when the server is created.
 func RegisterRoutes(mux *http.ServeMux) {
 
-	cacheAPI()
+	// cacheAPI()
 	if err := cacheAPI(); err != nil {
-		// Handle error (log it, panic, or return)
+		fmt.Println("Erron caching API", err)
+		return
 	}
 
 	mux.HandleFunc("/", homeHandler)
@@ -65,18 +67,18 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 // artistsHandler fetches all artists from the API and returns them as JSON.
 // Templates will be added in Milestone 3.
 func artistsHandler(w http.ResponseWriter, r *http.Request) {
-	// if r.URL.Path != "/artists" {
-	// 	http.NotFound(w, r)
-	// 	return
-	// }
-	artists, err := api.GetArtists()
-	if err != nil {
-		http.Error(w, "Failed to fetch artists", http.StatusInternalServerError)
+	if r.URL.Path != "/artists" {
+		http.NotFound(w, r)
 		return
 	}
+	// artists, err := api.GetArtists()
+	// if err != nil {
+	// 	http.Error(w, "Failed to fetch artists", http.StatusInternalServerError)
+	// 	return
+	// }
 
 	// tmpl.Execute(w, artists)
-	writeJSON(w, artists)
+	writeJSON(w, artistsCache)
 }
 
 // func membersHandler(w http.ResponseWriter, r *http.Request) {
