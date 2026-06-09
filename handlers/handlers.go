@@ -5,14 +5,14 @@ import (
 	"fmt"
 	"html/template"
 	"net/http"
+	"strconv"
+	"strings"
 
 	"groupie-tracker/api"
 	"groupie-tracker/models"
 )
 
-var (
-	artistsCache []models.Artist
-)
+var artistsCache []models.Artist
 
 // Cache APIs in var
 func cacheAPI() error {
@@ -28,7 +28,6 @@ func cacheAPI() error {
 // RegisterRoutes connects project URLs to their handlers.
 // main.go calls this once when the server is created.
 func RegisterRoutes(mux *http.ServeMux) {
-
 	// cacheAPI()
 	if err := cacheAPI(); err != nil {
 		fmt.Println("Erron caching API", err)
@@ -78,6 +77,10 @@ func artistsHandler(w http.ResponseWriter, r *http.Request) {
 	// }
 
 	// tmpl.Execute(w, artists)
+	path := r.URL.Path
+	id := strings.TrimPrefix(path, "/artist/")
+	id = strconv.Atoi(id)
+
 	writeJSON(w, artistsCache)
 }
 
