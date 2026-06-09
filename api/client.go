@@ -40,12 +40,12 @@ func GetRelations() (models.RelationsResponse, error) {
 func fetch(url string, target any) error {
 	resp, err := http.Get(url) // Read from url
 	if err != nil {
-		return fmt.Errorf("request failed: %w", err) // Return error
+		return fmt.Errorf("Request failed: %w", err) // Return error
 	}
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("unexpected status: %d", resp.StatusCode) // Return error
+		return fmt.Errorf("Unexpected status: %d", resp.StatusCode) // Return error
 	}
 
 	return json.NewDecoder(resp.Body).Decode(target) // Return error (if nil = OK (no error)), otherwise target has the values of resp.Body (API)

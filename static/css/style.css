@@ -6,19 +6,21 @@ body {
 
 .artists-grid {
     background-color:rgb(29, 29, 29); 
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    padding: 40px 0px 40px 0px; /*top/right/bottom/left*/
 }
 
 .card {
     background-color:rgb(149, 99, 55);
     width: auto;
+    display: flex; /* this makes card-left and card-right sit side by side */
     flex-shrink: 0;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    box-shadow: 4px 4px 6px rgba(222, 222, 222, 0.23);
     border: 1px solid rgb(149, 99, 55);
     border-radius: 5px;
-  
+    padding: 10px 10px 0px 10px;
 }
 a {
     color:rgb(0, 0, 0);
@@ -26,4 +28,39 @@ a {
   }
 a:hover{
     color:rgb(255, 255, 255);
+}
+
+/* Hide modal by default */
+.card-modal {
+  display: none;
+}
+
+/* When modal-open is added, show modal and hide content */
+.card.modal-open .card-left,
+.card.modal-open .card-right {
+  display: none;
+}
+
+.card.modal-open .card-modal {
+  display: block;  /* or flex/grid depending on your layout */
+}
+
+/* Modal header - image smaller, X in circle */
+.modal-header {
+  position: relative;
+}
+
+.modal-header img {
+  width: 100px;  /* Make smaller than card image */
+  height: 100px;
+  object-fit: cover;
+}
+
+.modal-header button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;  /* Circle */
+  position: absolute;
+  top: 10px;
+  right: 10px;
 }

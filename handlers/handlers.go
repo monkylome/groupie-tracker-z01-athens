@@ -6,11 +6,33 @@ import (
 	"net/http"
 
 	"groupie-tracker/api"
+	"groupie-tracker/models"
 )
+
+var (
+	artistsCache []models.Artist
+)
+
+// Cache APIs in var
+func cacheAPI() error {
+	var err error
+
+	artistsCache, err = api.GetArtists()
+	if err != nil {
+		return err
+	}
+	return nil
+}
 
 // RegisterRoutes connects project URLs to their handlers.
 // main.go calls this once when the server is created.
 func RegisterRoutes(mux *http.ServeMux) {
+
+	cacheAPI()
+	if err := cacheAPI(); err != nil {
+		// Handle error (log it, panic, or return)
+	}
+
 	mux.HandleFunc("/", homeHandler)
 	mux.HandleFunc("/artists", artistsHandler)
 	mux.HandleFunc("/locations", locationsHandler)
@@ -26,29 +48,45 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	artists, err := api.GetArtists()
-	if err != nil {
-		http.Error(w, "failed to fetch artists", http.StatusInternalServerError)
-		return
-	}
+	// artists, err := api.GetArtists()
+
+	// if err != nil {
+	// 	http.Error(w, "Failed to fetch artists", http.StatusInternalServerError)
+	// 	return
+	// }
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
-		http.Error(w, "template error", http.StatusInternalServerError)
+		http.Error(w, "Template error", http.StatusInternalServerError)
 		return
 	}
-	tmpl.Execute(w, artists)
+	tmpl.Execute(w, artistsCache)
 }
 
 // artistsHandler fetches all artists from the API and returns them as JSON.
 // Templates will be added in Milestone 3.
 func artistsHandler(w http.ResponseWriter, r *http.Request) {
+	// if r.URL.Path != "/artists" {
+	// 	http.NotFound(w, r)
+	// 	return
+	// }
 	artists, err := api.GetArtists()
 	if err != nil {
-		http.Error(w, "failed to fetch artists", http.StatusInternalServerError)
+		http.Error(w, "Failed to fetch artists", http.StatusInternalServerError)
 		return
 	}
+
+	// tmpl.Execute(w, artists)
 	writeJSON(w, artists)
 }
+
+// func membersHandler(w http.ResponseWriter, r *http.Request) {
+// 	if r.URL.Path != "/artists" {
+// 		http.NotFound(w, r)
+// 		return
+// 	}
+// 	parts := strings.Split(r.URL.Path, "/")
+
+// }
 
 // locationsHandler fetches all locations from the API and returns them as JSON.
 // Templates will be added in Milestone 3.
