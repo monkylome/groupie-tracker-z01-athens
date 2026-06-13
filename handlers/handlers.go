@@ -10,25 +10,32 @@ import (
 	"groupie-tracker/models"
 )
 
-var artistsCache []models.Artist
+var cache models.Cache
 
-// Cache APIs in var
+// cacheAPI fetches all data from the API once and stores it in memory.
 func cacheAPI() error {
 	var err error
-
-	artistsCache, err = api.GetArtists()
+	cache.Artists, err = api.GetArtists()
 	if err != nil {
 		return err
 	}
-	return nil
+	cache.Locations, err = api.GetLocations()
+	if err != nil {
+		return err
+	}
+	cache.Dates, err = api.GetDates()
+	if err != nil {
+		return err
+	}
+	cache.Relations, err = api.GetRelations()
+	return err
 }
 
 // RegisterRoutes connects project URLs to their handlers.
 // main.go calls this once when the server is created.
 func RegisterRoutes(mux *http.ServeMux) {
-	// cacheAPI()
 	if err := cacheAPI(); err != nil {
-		fmt.Println("Erron caching API", err)
+		fmt.Println("Error caching API", err)
 		return
 	}
 
@@ -40,54 +47,30 @@ func RegisterRoutes(mux *http.ServeMux) {
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 }
 
-// homeHandler serves the homepage template.
-// It confirms that the web server and template path are working.
+// homeHandler serves the homepage template with artist data.
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		http.NotFound(w, r)
 		return
 	}
-	// artists, err := api.GetArtists()
-
-	// if err != nil {
-	// 	http.Error(w, "Failed to fetch artists", http.StatusInternalServerError)
-	// 	return
-	// }
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
 		http.Error(w, "Template error", http.StatusInternalServerError)
 		return
 	}
-	tmpl.Execute(w, artistsCache)
+	tmpl.Execute(w, cache.Artists)
 }
 
-// artistsHandler fetches all artists from the API and returns them as JSON.
-// Templates will be added in Milestone 3.
+// artistsHandler returns all artists as JSON.
 func artistsHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/artists" {
 		http.NotFound(w, r)
 		return
 	}
-	// artists, err := api.GetArtists()
-	// if err != nil {
-	// 	http.Error(w, "Failed to fetch artists", http.StatusInternalServerError)
-	// 	return
-	// }
-
-	writeJSON(w, artistsCache)
+	writeJSON(w, cache.Artists)
 }
 
-// func membersHandler(w http.ResponseWriter, r *http.Request) {
-// 	if r.URL.Path != "/artists" {
-// 		http.NotFound(w, r)
-// 		return
-// 	}
-// 	parts := strings.Split(r.URL.Path, "/")
-
-// }
-
 // locationsHandler fetches all locations from the API and returns them as JSON.
-// Templates will be added in Milestone 3.
 func locationsHandler(w http.ResponseWriter, r *http.Request) {
 	locations, err := api.GetLocations()
 	if err != nil {
@@ -98,7 +81,6 @@ func locationsHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // datesHandler fetches all dates from the API and returns them as JSON.
-// Templates will be added in Milestone 3.
 func datesHandler(w http.ResponseWriter, r *http.Request) {
 	dates, err := api.GetDates()
 	if err != nil {
@@ -109,7 +91,6 @@ func datesHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // relationHandler fetches all relations from the API and returns them as JSON.
-// Templates will be added in Milestone 3.
 func relationHandler(w http.ResponseWriter, r *http.Request) {
 	relations, err := api.GetRelations()
 	if err != nil {
