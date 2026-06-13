@@ -46,3 +46,11 @@ type DatesResponse struct {
 type RelationsResponse struct {
 	Index []Relation `json:"index"`
 }
+
+// Cache holds all API data fetched once at server startup.
+type Cache struct {
+	Artists   []Artist
+	Locations LocationsResponse
+	Dates     DatesResponse
+	Relations RelationsResponse
+}
