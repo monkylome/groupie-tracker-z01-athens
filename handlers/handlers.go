@@ -5,8 +5,6 @@ import (
 	"fmt"
 	"html/template"
 	"net/http"
-	"strconv"
-	"strings"
 
 	"groupie-tracker/api"
 	"groupie-tracker/models"
@@ -75,11 +73,6 @@ func artistsHandler(w http.ResponseWriter, r *http.Request) {
 	// 	http.Error(w, "Failed to fetch artists", http.StatusInternalServerError)
 	// 	return
 	// }
-
-	// tmpl.Execute(w, artists)
-	path := r.URL.Path
-	id := strings.TrimPrefix(path, "/artist/")
-	id = strconv.Atoi(id)
 
 	writeJSON(w, artistsCache)
 }
