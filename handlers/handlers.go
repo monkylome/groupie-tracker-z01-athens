@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"html/template"
 	"net/http"
+	"strconv"
 
 	"groupie-tracker/api"
 	"groupie-tracker/models"
@@ -41,6 +42,7 @@ func RegisterRoutes(mux *http.ServeMux) {
 
 	mux.HandleFunc("/", homeHandler)
 	mux.HandleFunc("/artists", artistsHandler)
+	mux.HandleFunc("/artist/{id}", artistHandler)
 	mux.HandleFunc("/locations", locationsHandler)
 	mux.HandleFunc("/dates", datesHandler)
 	mux.HandleFunc("/relation", relationHandler)
@@ -70,34 +72,37 @@ func artistsHandler(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, cache.Artists)
 }
 
-// locationsHandler fetches all locations from the API and returns them as JSON.
+// artistHandler returns a single artist by ID as JSON.
+func artistHandler(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.Atoi(r.PathValue("id"))
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+
+	for _, artist := range cache.Artists {
+		if artist.ID == id {
+			writeJSON(w, artist)
+			return
+		}
+	}
+
+	http.NotFound(w, r)
+}
+
+// locationsHandler returns all locations from cache as JSON.
 func locationsHandler(w http.ResponseWriter, r *http.Request) {
-	locations, err := api.GetLocations()
-	if err != nil {
-		http.Error(w, "failed to fetch locations", http.StatusInternalServerError)
-		return
-	}
-	writeJSON(w, locations)
+	writeJSON(w, cache.Locations)
 }
 
-// datesHandler fetches all dates from the API and returns them as JSON.
+// datesHandler returns all dates from cache as JSON.
 func datesHandler(w http.ResponseWriter, r *http.Request) {
-	dates, err := api.GetDates()
-	if err != nil {
-		http.Error(w, "failed to fetch dates", http.StatusInternalServerError)
-		return
-	}
-	writeJSON(w, dates)
+	writeJSON(w, cache.Dates)
 }
 
-// relationHandler fetches all relations from the API and returns them as JSON.
+// relationHandler returns all relations from cache as JSON.
 func relationHandler(w http.ResponseWriter, r *http.Request) {
-	relations, err := api.GetRelations()
-	if err != nil {
-		http.Error(w, "failed to fetch relations", http.StatusInternalServerError)
-		return
-	}
-	writeJSON(w, relations)
+	writeJSON(w, cache.Relations)
 }
 
 // writeJSON encodes data as JSON and writes it to the response.

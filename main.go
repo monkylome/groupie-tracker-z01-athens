@@ -19,7 +19,6 @@ func main() {
 }
 
 // newServer builds the HTTP server with all routes attached.
-// Keeping this small makes the server easy to test later.
 func newServer(addr string) *http.Server {
 	mux := http.NewServeMux()
 	handlers.RegisterRoutes(mux)
