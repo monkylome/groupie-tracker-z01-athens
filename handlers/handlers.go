@@ -43,6 +43,10 @@ func RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("/", homeHandler)
 	mux.HandleFunc("/artists", artistsHandler)
 	mux.HandleFunc("/artist/{id}", artistHandler)
+	mux.HandleFunc("/artist/{id}/members", artistMembersHandler)
+	mux.HandleFunc("/artist/{id}/locations", artistLocationsHandler)
+	mux.HandleFunc("/artist/{id}/dates", artistDatesHandler)
+	mux.HandleFunc("/artist/{id}/relations", artistRelationsHandler)
 	mux.HandleFunc("/locations", locationsHandler)
 	mux.HandleFunc("/dates", datesHandler)
 	mux.HandleFunc("/relation", relationHandler)
@@ -87,6 +91,70 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	http.NotFound(w, r)
+}
+
+// artistMembersHandler returns the members of a single artist as JSON.
+func artistMembersHandler(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.Atoi(r.PathValue("id"))
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	for _, artist := range cache.Artists {
+		if artist.ID == id {
+			writeJSON(w, artist.Members)
+			return
+		}
+	}
+	http.NotFound(w, r)
+}
+
+// artistLocationsHandler returns the locations of a single artist as JSON.
+func artistLocationsHandler(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.Atoi(r.PathValue("id"))
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	for _, loc := range cache.Locations.Index {
+		if loc.ID == id {
+			writeJSON(w, loc.Locations)
+			return
+		}
+	}
+	http.NotFound(w, r)
+}
+
+// artistDatesHandler returns the concert dates of a single artist as JSON.
+func artistDatesHandler(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.Atoi(r.PathValue("id"))
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	for _, d := range cache.Dates.Index {
+		if d.ID == id {
+			writeJSON(w, d.Dates)
+			return
+		}
+	}
+	http.NotFound(w, r)
+}
+
+// artistRelationsHandler returns the date-location relations of a single artist as JSON.
+func artistRelationsHandler(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.Atoi(r.PathValue("id"))
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	for _, rel := range cache.Relations.Index {
+		if rel.ID == id {
+			writeJSON(w, rel.DatesLocations)
+			return
+		}
+	}
 	http.NotFound(w, r)
 }
 
