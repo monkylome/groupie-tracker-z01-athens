@@ -61,6 +61,17 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	renderTemplate(w, "templates/index.html", cache.Artists)
 }
 
+// getArtistByID finds an artist in the cache by ID and returns a pointer to it.
+// Returns nil if no artist with that ID is found.
+func getArtistByID(id int) *models.Artist {
+	for i, artist := range cache.Artists {
+		if artist.ID == id {
+			return &cache.Artists[i]
+		}
+	}
+	return nil
+}
+
 // artistsHandler returns all artists as JSON.
 func artistsHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/artists" {
@@ -77,15 +88,12 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-
-	for _, artist := range cache.Artists {
-		if artist.ID == id {
-			renderTemplate(w, "templates/artist.html", artist)
-			return
-		}
+	artist := getArtistByID(id)
+	if artist == nil {
+		http.NotFound(w, r)
+		return
 	}
-
-	http.NotFound(w, r)
+	renderTemplate(w, "templates/artist.html", artist)
 }
 
 // artistMembersHandler returns the members of a single artist as JSON.
@@ -95,13 +103,12 @@ func artistMembersHandler(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	for _, artist := range cache.Artists {
-		if artist.ID == id {
-			writeJSON(w, artist.Members)
-			return
-		}
+	artist := getArtistByID(id)
+	if artist == nil {
+		http.NotFound(w, r)
+		return
 	}
-	http.NotFound(w, r)
+	writeJSON(w, artist.Members)
 }
 
 // artistLocationsHandler returns the locations of a single artist as JSON.
