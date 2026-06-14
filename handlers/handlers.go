@@ -76,7 +76,7 @@ func artistsHandler(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, cache.Artists)
 }
 
-// artistHandler returns a single artist by ID as JSON.
+// artistHandler serves the artist page template for a single artist.
 func artistHandler(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil {
@@ -86,7 +86,12 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 
 	for _, artist := range cache.Artists {
 		if artist.ID == id {
-			writeJSON(w, artist)
+			tmpl, err := template.ParseFiles("templates/artist.html")
+			if err != nil {
+				http.Error(w, "Template error", http.StatusInternalServerError)
+				return
+			}
+			tmpl.Execute(w, artist)
 			return
 		}
 	}

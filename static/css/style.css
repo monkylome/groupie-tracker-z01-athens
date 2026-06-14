@@ -5,62 +5,57 @@ body {
 }
 
 .artists-grid {
-    background-color:rgb(29, 29, 29); 
-    display:flex;
-    flex-wrap:wrap;
-    gap:20px;
-    padding: 40px 0px 40px 0px; /*top/right/bottom/left*/
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    background-color: rgb(255, 255, 255);
+    border: 2px solid rgb(255, 255, 255);
+    border-radius: 10px;
 }
+
 
 .card {
-    background-color:rgb(149, 99, 55);
-    width: auto;
-    display: flex; /* this makes card-left and card-right sit side by side */
-    flex-shrink: 0;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     box-shadow: 4px 4px 6px rgba(222, 222, 222, 0.23);
-    border: 1px solid rgb(149, 99, 55);
+    border: 1px solid rgb(255, 255, 255);
     border-radius: 5px;
-    padding: 10px 10px 0px 10px;
+    padding: 10px;
+    transition: transform 0.2s ease;
 }
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 180px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
 a {
-    color:rgb(0, 0, 0);
+    color: rgb(0, 0, 0);
     text-decoration: none;
-  }
-a:hover{
-    color:rgb(255, 255, 255);
 }
 
-/* Hide modal by default */
-.card-modal {
-  display: none;
+a:hover {
+    color: rgb(0, 0, 0);
 }
 
-/* When modal-open is added, show modal and hide content */
-.card.modal-open .card-left,
-.card.modal-open .card-right {
-  display: none;
+.artist-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }
 
-.card.modal-open .card-modal {
-  display: block;  /* or flex/grid depending on your layout */
-}
-
-/* Modal header - image smaller, X in circle */
-.modal-header {
-  position: relative;
-}
-
-.modal-header img {
-  width: 100px;  /* Make smaller than card image */
-  height: 100px;
-  object-fit: cover;
-}
-
-.modal-header button {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;  /* Circle */
-  position: absolute;
-  top: 10px;
-  right: 10px;
+.artist-hero img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
 }
