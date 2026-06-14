@@ -18,15 +18,31 @@
         </div>
 
         <div class="artist-categories">
-            <button class="category-btn" data-type="members">Members</button>
-            <button class="category-btn" data-type="locations">Locations</button>
-            <button class="category-btn" data-type="dates">Dates</button>
-            <button class="category-btn" data-type="relations">Relations</button>
+            <button class="category-btn" data-section="members">Members</button>
+            <button class="category-btn" data-section="locations">Locations</button>
+            <button class="category-btn" data-section="dates">Dates</button>
+            <button class="category-btn" data-section="relations">Relations</button>
         </div>
 
-        <div class="category-result" id="category-result">
-            <p>Select a category above to see more info.</p>
-        </div>
+        <section class="artist-section" id="members">
+            <h2>Members</h2>
+            <ul class="section-list"></ul>
+        </section>
+
+        <section class="artist-section" id="locations">
+            <h2>Locations</h2>
+            <ul class="section-list"></ul>
+        </section>
+
+        <section class="artist-section" id="dates">
+            <h2>Dates</h2>
+            <ul class="section-list"></ul>
+        </section>
+
+        <section class="artist-section" id="relations">
+            <h2>Relations</h2>
+            <ul class="section-list"></ul>
+        </section>
     </main>
     <script>
         const artistId = {{.ID}};

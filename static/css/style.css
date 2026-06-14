@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap');
+
 body {
     font-family: Arial, sans-serif;
     margin: 40px;
@@ -58,4 +60,70 @@ a:hover {
     height: 300px;
     object-fit: contain;
     border-radius: 10px;
+}
+
+.artist-categories {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 32px 0 0 0;
+    border-bottom: 2px solid rgb(220, 220, 220);
+    padding-bottom: 0;
+}
+
+.category-btn {
+    background: none;
+    border: none;
+    padding: 10px 24px;
+    font-family: 'Oswald', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: rgb(100, 100, 100);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.category-btn:hover {
+    color: rgb(0, 0, 0);
+    transform: translateY(-3px);
+}
+
+.category-btn.active {
+    color: rgb(0, 0, 0);
+    border-bottom: 3px solid rgb(0, 0, 0);
+    font-weight: bold;
+}
+
+.artist-section {
+    max-width: 600px;
+    margin: 48px auto 0 auto;
+    text-align: left;
+}
+
+.artist-section h2 {
+    font-family: 'Oswald', Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    border-bottom: 2px solid rgb(220, 220, 220);
+    padding-bottom: 8px;
+}
+
+.section-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.section-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgb(240, 240, 240);
+    font-size: 15px;
+    color: rgb(50, 50, 50);
 }
