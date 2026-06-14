@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Name}} — Groupie Tracker</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <main>
+        <a href="/">← Back</a>
+
+        <div class="artist-hero">
+            <img src="{{.Image}}" alt="{{.Name}}" />
+            <h1>{{.Name}}</h1>
+            <p>Created in {{.CreationDate}}</p>
+            <p>First album: {{.FirstAlbum}}</p>
+        </div>
+
+        <div class="artist-categories">
+            <button class="category-btn" data-type="members">Members</button>
+            <button class="category-btn" data-type="locations">Locations</button>
+            <button class="category-btn" data-type="dates">Dates</button>
+            <button class="category-btn" data-type="relations">Relations</button>
+        </div>
+
+        <div class="category-result" id="category-result">
+            <p>Select a category above to see more info.</p>
+        </div>
+    </main>
+    <script>
+        const artistId = {{.ID}};
+    </script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
