@@ -36,6 +36,8 @@ Each milestone builds on the previous one. The next person picks up where the la
 - Create HTML template for the individual artist page (name, image, members, first album, creation date)
 - Display concert locations and dates per artist
 - Basic CSS styling for a user-friendly look
+- Add routes for individual artist data: `/artist/{id}/members`, `/artist/{id}/locations`, `/artist/{id}/dates`, `/artist/{id}/relations`
+- Refactor template logic into `handlers/template.go`
 - Unit tests: test that the templates render correctly with the data
 
 ---
