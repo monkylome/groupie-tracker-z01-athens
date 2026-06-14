@@ -3,7 +3,6 @@ package handlers
 import (
 	"encoding/json"
 	"fmt"
-	"html/template"
 	"net/http"
 	"strconv"
 
@@ -59,12 +58,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	tmpl, err := template.ParseFiles("templates/index.html")
-	if err != nil {
-		http.Error(w, "Template error", http.StatusInternalServerError)
-		return
-	}
-	tmpl.Execute(w, cache.Artists)
+	renderTemplate(w, "templates/index.html", cache.Artists)
 }
 
 // artistsHandler returns all artists as JSON.
@@ -86,12 +80,7 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 
 	for _, artist := range cache.Artists {
 		if artist.ID == id {
-			tmpl, err := template.ParseFiles("templates/artist.html")
-			if err != nil {
-				http.Error(w, "Template error", http.StatusInternalServerError)
-				return
-			}
-			tmpl.Execute(w, artist)
+			renderTemplate(w, "templates/artist.html", artist)
 			return
 		}
 	}
