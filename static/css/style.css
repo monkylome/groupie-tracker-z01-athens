@@ -127,3 +127,22 @@ a:hover {
     font-size: 15px;
     color: rgb(50, 50, 50);
 }
+
+.error-page {
+    margin-top: 80px;
+}
+
+.error-page h1 {
+    font-family: 'Oswald', Arial, sans-serif;
+    font-size: 96px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin: 0;
+    color: rgb(30, 30, 30);
+}
+
+.error-page p {
+    font-size: 18px;
+    color: rgb(100, 100, 100);
+    margin: 16px 0 32px 0;
+}

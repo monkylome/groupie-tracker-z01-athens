@@ -5,12 +5,31 @@ import (
 	"net/http"
 )
 
-// renderTemplate loads and executes an HTML template with the given data.
 func renderTemplate(w http.ResponseWriter, tmplFile string, data any) {
 	tmpl, err := template.ParseFiles(tmplFile)
 	if err != nil {
-		http.Error(w, "Template error", http.StatusInternalServerError)
+		render500(w)
 		return
 	}
 	tmpl.Execute(w, data)
+}
+
+func render404(w http.ResponseWriter) {
+	w.WriteHeader(http.StatusNotFound)
+	tmpl, err := template.ParseFiles("templates/404.html")
+	if err != nil {
+		http.Error(w, "404 Not Found", http.StatusNotFound)
+		return
+	}
+	tmpl.Execute(w, nil)
+}
+
+func render500(w http.ResponseWriter) {
+	w.WriteHeader(http.StatusInternalServerError)
+	tmpl, err := template.ParseFiles("templates/500.html")
+	if err != nil {
+		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
+		return
+	}
+	tmpl.Execute(w, nil)
 }

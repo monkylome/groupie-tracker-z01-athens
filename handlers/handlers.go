@@ -55,7 +55,7 @@ func RegisterRoutes(mux *http.ServeMux) {
 // homeHandler serves the homepage template with artist data.
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
-		http.NotFound(w, r)
+		render404(w)
 		return
 	}
 	renderTemplate(w, "templates/index.html", cache.Artists)
@@ -75,7 +75,7 @@ func getArtistByID(id int) *models.Artist {
 // artistsHandler returns all artists as JSON.
 func artistsHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/artists" {
-		http.NotFound(w, r)
+		render404(w)
 		return
 	}
 	writeJSON(w, cache.Artists)
@@ -85,12 +85,12 @@ func artistsHandler(w http.ResponseWriter, r *http.Request) {
 func artistHandler(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil {
-		http.NotFound(w, r)
+		render404(w)
 		return
 	}
 	artist := getArtistByID(id)
 	if artist == nil {
-		http.NotFound(w, r)
+		render404(w)
 		return
 	}
 	renderTemplate(w, "templates/artist.html", artist)
@@ -100,12 +100,12 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 func artistMembersHandler(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil {
-		http.NotFound(w, r)
+		render404(w)
 		return
 	}
 	artist := getArtistByID(id)
 	if artist == nil {
-		http.NotFound(w, r)
+		render404(w)
 		return
 	}
 	writeJSON(w, artist.Members)
@@ -115,7 +115,7 @@ func artistMembersHandler(w http.ResponseWriter, r *http.Request) {
 func artistLocationsHandler(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil {
-		http.NotFound(w, r)
+		render404(w)
 		return
 	}
 	for _, loc := range cache.Locations.Index {
@@ -124,14 +124,14 @@ func artistLocationsHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	http.NotFound(w, r)
+	render404(w)
 }
 
 // artistDatesHandler returns the concert dates of a single artist as JSON.
 func artistDatesHandler(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil {
-		http.NotFound(w, r)
+		render404(w)
 		return
 	}
 	for _, d := range cache.Dates.Index {
@@ -140,14 +140,14 @@ func artistDatesHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	http.NotFound(w, r)
+	render404(w)
 }
 
 // artistRelationsHandler returns the date-location relations of a single artist as JSON.
 func artistRelationsHandler(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil {
-		http.NotFound(w, r)
+		render404(w)
 		return
 	}
 	for _, rel := range cache.Relations.Index {
@@ -156,7 +156,7 @@ func artistRelationsHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	http.NotFound(w, r)
+	render404(w)
 }
 
 // locationsHandler returns all locations from cache as JSON.
