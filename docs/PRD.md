@@ -113,7 +113,9 @@ groupie-tracker/
 ├── go.mod
 ├── handlers/
 │   ├── handlers.go
-│   └── handlers_test.go
+│   ├── template.go
+│   ├── handlers_test.go
+│   └── template_test.go
 ├── models/
 │   ├── models.go
 │   └── models_test.go
