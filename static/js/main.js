@@ -30,7 +30,22 @@ function renderSection(section, data) {
 
     data.forEach(function(item) {
         var li = document.createElement("li");
-        li.textContent = item;
+        li.textContent = section === "locations" ? formatLocation(item) : item;
         list.appendChild(li);
     });
+}
+
+function formatLocation(raw) {
+    var lastDash = raw.lastIndexOf("-");
+    var city = raw.slice(0, lastDash).replace(/_/g, " ").replace(/-/g, " ");
+    var country = raw.slice(lastDash + 1).replace(/_/g, " ");
+
+    city = toTitleCase(city);
+    country = country.length <= 3 ? country.toUpperCase() : toTitleCase(country);
+
+    return city + " (" + country + ")";
+}
+
+function toTitleCase(str) {
+    return str.replace(/\b\w/g, function(c) { return c.toUpperCase(); });
 }
