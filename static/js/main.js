@@ -50,3 +50,17 @@ function formatLocation(raw) {
 function toTitleCase(str) {
     return str.replace(/\b\w/g, function(c) { return c.toUpperCase(); });
 }
+
+var scrollBtn = document.getElementById("scroll-top");
+
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 300) {
+        scrollBtn.classList.add("visible");
+    } else {
+        scrollBtn.classList.remove("visible");
+    }
+});
+
+scrollBtn.addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
