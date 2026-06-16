@@ -16,6 +16,7 @@ document.querySelectorAll(".category-btn").forEach(function(btn) {
 
 function renderSection(section, data) {
     var list = document.querySelector("#" + section + " .section-list");
+    list.innerHTML = "";
 
     if (section === "relations") {
         Object.entries(data).forEach(function(entry) {
