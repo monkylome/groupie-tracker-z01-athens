@@ -22,7 +22,7 @@ function renderSection(section, data) {
             var location = entry[0];
             var dates = entry[1];
             var li = document.createElement("li");
-            li.textContent = location + " → " + dates.join(", ");
+            li.textContent = formatLocation(location) + " → " + dates.join(", ");
             list.appendChild(li);
         });
         return;
