@@ -27,6 +27,34 @@ func TestHomeTemplateRendersArtists(t *testing.T) {
 	}
 }
 
+// TestRender404ReturnsNotFound checks that render404 returns status 404 and the error page.
+func TestRender404ReturnsNotFound(t *testing.T) {
+	rec := httptest.NewRecorder()
+
+	render404(rec)
+
+	if rec.Code != 404 {
+		t.Fatalf("expected status 404, got %d", rec.Code)
+	}
+	if !strings.Contains(rec.Body.String(), "404") {
+		t.Fatal("expected '404' in response body")
+	}
+}
+
+// TestRender500ReturnsServerError checks that render500 returns status 500 and the error page.
+func TestRender500ReturnsServerError(t *testing.T) {
+	rec := httptest.NewRecorder()
+
+	render500(rec)
+
+	if rec.Code != 500 {
+		t.Fatalf("expected status 500, got %d", rec.Code)
+	}
+	if !strings.Contains(rec.Body.String(), "500") {
+		t.Fatal("expected '500' in response body")
+	}
+}
+
 // TestArtistTemplateRendersArtist checks that the artist page renders with artist data.
 func TestArtistTemplateRendersArtist(t *testing.T) {
 	cache.Artists = []models.Artist{
