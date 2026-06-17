@@ -12,23 +12,41 @@ import (
 
 var cache models.Cache
 
-// cacheAPI fetches all data from the API once and stores it in memory.
+// cacheAPI fetches all 4 API endpoints concurrently using goroutines.
 func cacheAPI() error {
-	var err error
-	cache.Artists, err = api.GetArtists()
-	if err != nil {
-		return err
+	errCh := make(chan error, 4)
+
+	go func() {
+		var err error
+		cache.Artists, err = api.GetArtists()
+		errCh <- err
+	}()
+
+	go func() {
+		var err error
+		cache.Locations, err = api.GetLocations()
+		errCh <- err
+	}()
+
+	go func() {
+		var err error
+		cache.Dates, err = api.GetDates()
+		errCh <- err
+	}()
+
+	go func() {
+		var err error
+		cache.Relations, err = api.GetRelations()
+		errCh <- err
+	}()
+
+	for i := 0; i < 4; i++ {
+		if err := <-errCh; err != nil {
+			return err
+		}
 	}
-	cache.Locations, err = api.GetLocations()
-	if err != nil {
-		return err
-	}
-	cache.Dates, err = api.GetDates()
-	if err != nil {
-		return err
-	}
-	cache.Relations, err = api.GetRelations()
-	return err
+
+	return nil
 }
 
 // RegisterRoutes connects project URLs to their handlers.
