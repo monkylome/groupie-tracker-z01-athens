@@ -41,7 +41,7 @@ function renderSection(section, data) {
 
     data.forEach(function(item) {
         var li = document.createElement("li");
-        li.textContent = section === "locations" ? formatLocation(item) : item;
+        li.textContent = section === "locations" ? formatLocation(item) : item.replace("*", "");
         list.appendChild(li);
     });
 }
