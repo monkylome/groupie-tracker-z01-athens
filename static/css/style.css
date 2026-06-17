@@ -4,15 +4,21 @@ body {
     font-family: Arial, sans-serif;
     margin: 40px;
     text-align: center;
+    background-color: black;
+    color: rgb(180, 158, 134);
 }
 
 .artists-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 20px;
-    background-color: rgb(255, 255, 255);
-    border: 2px solid rgb(255, 255, 255);
+    /* grid-template-columns: repeat(5, 1fr); */
+       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+    /* gap: 20px; */
+    /* background-color: rgb(255, 255, 255); */
+    /* background-color:rgb(94, 83, 70) ; */
+    background-color:rgb(51, 43, 39) ;
+    border: 1px solid rgb(255, 255, 255);
     border-radius: 10px;
+    padding: 20px 20px 20px 0;
 }
 
 
@@ -24,12 +30,16 @@ body {
     box-shadow: 4px 4px 6px rgba(222, 222, 222, 0.23);
     border: 1px solid rgb(255, 255, 255);
     border-radius: 5px;
-    padding: 10px;
-    transition: transform 0.2s ease;
+    padding-top: 10px;
+    transition: transform 0.4s ease;
+    margin: 0 0 20px 20px;
+    /* margin-bottom: 20px; */
+    /* margin-left: 20px; */
 }
 
 .card:hover {
     transform: scale(1.05);
+     box-shadow: 6px 6px 6px rgba(0, 0, 0, 0.271);
 }
 
 .card img {
@@ -40,12 +50,21 @@ body {
 }
 
 a {
-    color: rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
     text-decoration: none;
 }
 
 a:hover {
-    color: rgb(0, 0, 0);
+    /* color: rgb(0, 0, 0); */
+    color: rgb(180, 158, 134);
+}
+
+.artists-grid a {
+    color: black;
+}
+
+.artists-grid a:hover {
+    color:rgb(94, 83, 70);
 }
 
 .artist-hero {
@@ -60,6 +79,7 @@ a:hover {
     height: 300px;
     object-fit: contain;
     border-radius: 10px;
+    padding-top: 20px;
 }
 
 .artist-categories {
@@ -88,7 +108,7 @@ a:hover {
 }
 
 .category-btn:hover {
-    color: rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
     transform: translateY(-3px);
 }
 
@@ -125,7 +145,8 @@ a:hover {
     padding: 10px 0;
     border-bottom: 1px solid rgb(240, 240, 240);
     font-size: 15px;
-    color: rgb(50, 50, 50);
+    /* color: rgb(50, 50, 50); */
+    color:rgb(229, 229, 229)
 }
 
 #scroll-top {
@@ -171,4 +192,12 @@ a:hover {
     font-size: 18px;
     color: rgb(100, 100, 100);
     margin: 16px 0 32px 0;
+}
+
+h1 {
+    font-size: 42px;
+}
+
+.artist-hero h1 {
+    font-size: 26px;
 }
