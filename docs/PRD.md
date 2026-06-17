@@ -84,9 +84,9 @@ Example: clicking on an artist card → server fetches that artist's relations �
 
 ## Bonus Features (Nice to Have)
 
-- Asynchronous event system using Go routines and channels
-- Site deployed and accessible via a DNS
-- Fast performance (no unnecessary API requests, use of recursion where appropriate)
+- Asynchronous event system using Go routines and channels — all 4 API endpoints fetched concurrently in `cacheAPI()`
+- Site deployed and accessible via a DNS — deployed on Render: https://groupie-tracker-z01-athens.onrender.com
+- Fast performance (no unnecessary API requests, use of recursion where appropriate) — cache pattern, API fetched once at startup
 - Unit tests
 - Clean, readable code following Go best practices
 

@@ -46,8 +46,12 @@ Each milestone builds on the previous one. The next person picks up where the la
 
 **Goal:** Add interactivity and finalize the project.
 
-- Implement at least one client-server event/action using JavaScript (e.g. clicking on an artist triggers a fetch request to the server, page updates without full reload)
-- Handle HTTP errors: 404 page, 500 page
+- Implement at least one client-server event/action using JavaScript (e.g. clicking on an artist triggers a fetch request to the server, page updates without full reload) 
+- Handle HTTP errors: 404 page, 500 page 
 - Make sure the server never crashes
 - Final review: all pages work, all data displays correctly
 - Unit tests: test the event handling and error pages
+
+**Bonus:**
+- Fetch all 4 API endpoints concurrently using goroutines and channels
+- Site deployed on Render with public DNS
