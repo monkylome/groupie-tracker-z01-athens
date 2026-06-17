@@ -2,8 +2,18 @@ document.querySelectorAll(".category-btn").forEach(function(btn) {
     btn.addEventListener("click", function() {
         var section = btn.dataset.section;
 
-        document.getElementById(section).scrollIntoView({ behavior: "smooth" });
+        // Reset all lists and show only the requested
+        document.querySelectorAll(".section-list").forEach(function(list) {
+            list.innerHTML = "";
+        });
 
+        // // Show ONLY the requested section without the others
+        // document.querySelectorAll(".artist-section").forEach(function(item) {
+        //     item.style.display = item.id === section ? "block" : "none";
+        // });
+        
+        document.getElementById(section).scrollIntoView({ behavior: "smooth" });
+        
         fetch("/artist/" + artistId + "/" + section)
             .then(function(response) {
                 return response.json();
@@ -14,10 +24,10 @@ document.querySelectorAll(".category-btn").forEach(function(btn) {
     });
 });
 
+
 function renderSection(section, data) {
     var list = document.querySelector("#" + section + " .section-list");
     list.innerHTML = "";
-
     if (section === "relations") {
         Object.entries(data).forEach(function(entry) {
             var location = entry[0];
