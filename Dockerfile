@@ -5,11 +5,14 @@ FROM golang:1.22
 WORKDIR /app
 
 # Copy project files
-# Gives the container the files needed to build and run the app
+# Includes templates and static assets needed at runtime
+COPY go.mod .
+RUN go mod download
+
 COPY . .
 
 # Build the Go binary
-# Runs the compiled app inside the container
+# Compiles the application before container startup
 RUN go build -o groupie-tracker .
 
 # Expose the server port
