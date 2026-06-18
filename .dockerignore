@@ -1,0 +1,12 @@
+.git
+.vscode
+.idea
+README.md
+docs
+coverage
+*.out
+*.test
+tmp
+*.tmp
+Dockerfile
+.dockerignore
