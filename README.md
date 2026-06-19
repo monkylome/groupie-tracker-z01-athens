@@ -1,4 +1,4 @@
-# groupie-tracker
+# Groupie-Tracker
 
 Groupie Tracker is a small Go web application that displays music artist data from the Groupie Tracker API.
 It shows artist information through HTML pages and also exposes simple JSON routes for the loaded data.
