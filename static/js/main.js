@@ -1,76 +1,69 @@
-document.querySelectorAll(".category-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-        var section = btn.dataset.section;
+const artistHero = document.querySelector(".artist-hero");
+const detailOutput = document.querySelector("#detail-output");
+const detailTitle = document.querySelector("#detail-title");
+const tabButtons = document.querySelectorAll("[data-detail]");
 
-        // Reset all lists and show only the requested
-        document.querySelectorAll(".section-list").forEach(function(list) {
-            list.innerHTML = "";
-        });
+function titleFor(detail) {
+    if (detail === "locations") return "Locations";
+    if (detail === "dates") return "Concert dates";
+    return "Relations";
+}
 
-        // // Show ONLY the requested section without the others
-        // document.querySelectorAll(".artist-section").forEach(function(item) {
-        //     item.style.display = item.id === section ? "block" : "none";
-        // });
-        
-        document.getElementById(section).scrollIntoView({ behavior: "smooth" });
-        
-        fetch("/artist/" + artistId + "/" + section)
-            .then(function(response) {
-                return response.json();
-            })
-            .then(function(data) {
-                renderSection(section, data);
-            });
-    });
-});
-
-
-function renderSection(section, data) {
-    var list = document.querySelector("#" + section + " .section-list");
-    list.innerHTML = "";
-    if (section === "relations") {
-        Object.entries(data).forEach(function(entry) {
-            var location = entry[0];
-            var dates = entry[1];
-            var li = document.createElement("li");
-            li.textContent = formatLocation(location) + " → " + dates.join(", ");
-            list.appendChild(li);
-        });
-        return;
+function listMarkup(items) {
+    if (!items || items.length === 0) {
+        return "<p class=\"empty-state\">No data found.</p>";
     }
 
-    data.forEach(function(item) {
-        var li = document.createElement("li");
-        li.textContent = section === "locations" ? formatLocation(item) : item.replace("*", "");
-        list.appendChild(li);
-    });
+    return `
+        <ul class="detail-list">
+            ${items.map((item) => `<li>${item}</li>`).join("")}
+        </ul>
+    `;
 }
 
-function formatLocation(raw) {
-    var lastDash = raw.lastIndexOf("-");
-    var city = raw.slice(0, lastDash).replace(/_/g, " ").replace(/-/g, " ");
-    var country = raw.slice(lastDash + 1).replace(/_/g, " ");
+function relationsMarkup(relations) {
+    const entries = Object.entries(relations || {});
 
-    city = toTitleCase(city);
-    country = country.length <= 3 ? country.toUpperCase() : toTitleCase(country);
-
-    return city + " (" + country + ")";
-}
-
-function toTitleCase(str) {
-    return str.replace(/\b\w/g, function(c) { return c.toUpperCase(); });
-}
-
-var scrollBtn = document.getElementById("scroll-top");
-
-window.addEventListener("scroll", function() {
-    if (window.scrollY > 300) {
-        scrollBtn.classList.add("visible");
-    } else {
-        scrollBtn.classList.remove("visible");
+    if (entries.length === 0) {
+        return "<p class=\"empty-state\">No relations found.</p>";
     }
-});
 
-scrollBtn.addEventListener("click", function() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-});
+    return entries.map(([location, dates]) => `
+        <div class="relation-row">
+            <strong>${location}</strong>
+            <span>${dates.join(", ")}</span>
+        </div>
+    `).join("");
+}
+
+async function loadDetail(detail) {
+    const artistID = artistHero.dataset.artistId;
+
+    detailTitle.textContent = titleFor(detail);
+    detailOutput.innerHTML = "<p class=\"loading\">Loading concert data...</p>";
+
+    try {
+        const response = await fetch(`/artist/${artistID}/${detail}`);
+
+        if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        const data = await response.json();
+        detailOutput.innerHTML = detail === "relations" ? relationsMarkup(data) : listMarkup(data);
+    } catch (error) {
+        detailOutput.innerHTML = "<p class=\"error-text\">Could not load this artist data.</p>";
+    }
+}
+
+if (artistHero && detailOutput) {
+    tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            tabButtons.forEach((item) => item.classList.remove("active"));
+            button.classList.add("active");
+            loadDetail(button.dataset.detail);
+        });
+    });
+
+    loadDetail("relations");
+}
