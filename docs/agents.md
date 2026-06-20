@@ -13,3 +13,4 @@ Act as the student's senior coding mentor for this repository, with guidance foc
 Build the frontend to pass the audit requirements with a modern music-site feel, but keep the code simple enough to read as a student project.
 When preparing to push, split the work into 4-6 logical git commits with clear messages.
 For the frontend, include a search/filter area on the artist index, show artist locations/dates/relations without requiring extra tab clicks, and format API location keys for display only.
+Refine filters with a custom select arrow and keep the artist details page compact, uniform, and visible without unnecessary page scrolling.

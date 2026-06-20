@@ -148,6 +148,7 @@ p {
 }
 
 .filter-panel label {
+    position: relative;
     display: grid;
     gap: 7px;
 }
@@ -168,6 +169,24 @@ p {
     color: var(--text);
     font: inherit;
     padding: 9px 11px;
+}
+
+.filter-panel select {
+    appearance: none;
+    padding-right: 38px;
+}
+
+.select-field::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    bottom: 16px;
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    pointer-events: none;
+    transform: rotate(45deg);
 }
 
 .filter-panel input:focus,
@@ -222,10 +241,10 @@ p {
 
 .artist-hero {
     display: grid;
-    grid-template-columns: minmax(220px, 360px) 1fr;
-    gap: clamp(24px, 5vw, 56px);
+    grid-template-columns: minmax(150px, 240px) 1fr;
+    gap: clamp(18px, 4vw, 42px);
     align-items: end;
-    padding: 56px clamp(18px, 5vw, 64px);
+    padding: 34px clamp(18px, 5vw, 64px);
     background: linear-gradient(130deg, #15171c, #222731 60%, #302d20);
 }
 
@@ -270,10 +289,11 @@ p {
     font-weight: 800;
 }
 
-.artist-layout {
+.artist-details-grid {
     display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
+    padding-top: 24px;
 }
 
 .panel {
@@ -304,22 +324,21 @@ p {
     color: #07130d;
 }
 
-.detail-stack {
+.detail-panel {
     min-width: 0;
+    max-height: 310px;
+    overflow: auto;
 }
 
-.detail-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.wide-panel {
-    grid-column: 1 / -1;
-}
-
-.detail-panel h3 {
-    margin-top: 0;
+.detail-panel h2 {
+    position: sticky;
+    top: -22px;
+    z-index: 1;
+    margin: -22px -22px 14px;
+    padding: 18px 22px 12px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
 }
 
 .simple-list,
@@ -341,7 +360,7 @@ p {
 
 .relation-row {
     display: grid;
-    gap: 6px;
+    gap: 4px;
     margin-bottom: 10px;
 }
 
@@ -394,11 +413,14 @@ p {
     }
 
     .artist-hero,
-    .artist-layout,
+    .artist-details-grid,
     .filter-panel,
-    .detail-grid,
     .stats {
         grid-template-columns: 1fr;
+    }
+
+    .detail-panel {
+        max-height: none;
     }
 
     .hero {

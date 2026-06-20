@@ -39,45 +39,34 @@
             </div>
         </section>
 
-        <section class="section-wrap artist-layout">
-            <aside class="panel">
+        <section class="section-wrap artist-details-grid" aria-live="polite">
+            <section class="panel detail-panel">
                 <h2>Members</h2>
                 <ul class="simple-list">
                     {{range .Members}}
                     <li>{{.}}</li>
                     {{end}}
                 </ul>
-            </aside>
+            </section>
 
-            <section class="detail-stack">
-                <div class="panel-head">
-                    <div>
-                        <p class="eyebrow">API details</p>
-                        <h2>Concert information</h2>
-                    </div>
+            <section class="panel detail-panel">
+                <h2>Locations</h2>
+                <div id="locations-output">
+                    <p class="loading">Loading locations...</p>
                 </div>
+            </section>
 
-                <div class="detail-grid" aria-live="polite">
-                    <section class="panel detail-panel">
-                        <h3>Locations</h3>
-                        <div id="locations-output">
-                            <p class="loading">Loading locations...</p>
-                        </div>
-                    </section>
+            <section class="panel detail-panel">
+                <h2>Dates</h2>
+                <div id="dates-output">
+                    <p class="loading">Loading dates...</p>
+                </div>
+            </section>
 
-                    <section class="panel detail-panel">
-                        <h3>Dates</h3>
-                        <div id="dates-output">
-                            <p class="loading">Loading dates...</p>
-                        </div>
-                    </section>
-
-                    <section class="panel detail-panel wide-panel">
-                        <h3>Relations</h3>
-                        <div id="relations-output">
-                            <p class="loading">Loading relations...</p>
-                        </div>
-                    </section>
+            <section class="panel detail-panel">
+                <h2>Relations</h2>
+                <div id="relations-output">
+                    <p class="loading">Loading relations...</p>
                 </div>
             </section>
         </section>
