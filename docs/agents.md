@@ -14,3 +14,4 @@ Build the frontend to pass the audit requirements with a modern music-site feel,
 When preparing to push, split the work into 4-6 logical git commits with clear messages.
 For the frontend, include a search/filter area on the artist index, show artist locations/dates/relations without requiring extra tab clicks, and format API location keys for display only.
 Refine filters with a custom select arrow and keep the artist details page compact, uniform, and visible without unnecessary page scrolling.
+For the artist page, avoid sidebars and separate category cards; show members, relations, dates, and locations together inside one full-width details board.
