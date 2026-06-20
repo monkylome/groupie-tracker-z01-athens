@@ -295,7 +295,6 @@ p {
     gap: 0;
     min-height: 330px;
     padding: 0;
-    overflow: hidden;
 }
 
 .panel {
@@ -328,8 +327,6 @@ p {
 
 .info-column {
     min-width: 0;
-    max-height: 360px;
-    overflow: auto;
     padding: 20px;
 }
 
@@ -423,10 +420,6 @@ p {
 
     .artist-info-board {
         min-height: 0;
-    }
-
-    .info-column {
-        max-height: none;
     }
 
     .info-column + .info-column {
