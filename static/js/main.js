@@ -10,7 +10,7 @@ function formatLocation(raw) {
     const lastDash = raw.lastIndexOf("-");
 
     if (lastDash === -1) {
-        return toTitleCase(raw.replaceAll("_", " ").replaceAll("-", " "));
+        return toTitleCase(raw.replaceAll("_", " "));
     }
 
     const city = raw.slice(0, lastDash).replaceAll("_", " ").replaceAll("-", " ");
@@ -99,9 +99,7 @@ function filterArtists() {
 
         card.classList.toggle("hidden", !isVisible);
 
-        if (isVisible) {
-            visibleCount++;
-        }
+        if (isVisible) visibleCount++;
     });
 
     artistCount.textContent = visibleCount;
@@ -109,9 +107,8 @@ function filterArtists() {
 }
 
 if (artistCards.length > 0 && artistSearch && creationFilter && membersFilter) {
-    [artistSearch, creationFilter, membersFilter].forEach((control) => {
-        control.addEventListener("input", filterArtists);
-    });
+    [artistSearch, creationFilter, membersFilter]
+        .forEach((control) => control.addEventListener("input", filterArtists));
 }
 
 if (artistHero) {
