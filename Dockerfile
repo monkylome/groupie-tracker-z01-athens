@@ -9,7 +9,14 @@ WORKDIR /app
 COPY go.mod .
 RUN go mod download
 
-COPY . .
+
+COPY api ./api
+COPY handlers ./handlers
+COPY models ./models
+COPY templates ./templates
+COPY static ./static
+
+COPY main.go .
 
 # Build the Go binary
 # Compiles the application before container startup
