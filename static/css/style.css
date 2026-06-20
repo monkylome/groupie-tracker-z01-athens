@@ -106,6 +106,7 @@ p {
 .section-title p,
 .artist-card p,
 .artist-card span,
+.artist-card small,
 .error-box p {
     color: var(--muted);
 }
@@ -133,6 +134,46 @@ p {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     gap: 18px;
+}
+
+.filter-panel {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(150px, 200px) minmax(150px, 200px);
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.filter-panel label {
+    display: grid;
+    gap: 7px;
+}
+
+.filter-panel span {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.filter-panel input,
+.filter-panel select {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-soft);
+    color: var(--text);
+    font: inherit;
+    padding: 9px 11px;
+}
+
+.filter-panel input:focus,
+.filter-panel select:focus {
+    border-color: var(--accent);
+    outline: none;
 }
 
 .artist-card {
@@ -173,7 +214,8 @@ p {
 }
 
 .artist-card p,
-.artist-card span {
+.artist-card span,
+.artist-card small {
     margin: 0;
     font-size: 0.9rem;
 }
@@ -230,7 +272,7 @@ p {
 
 .artist-layout {
     display: grid;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 280px minmax(0, 1fr);
     gap: 18px;
 }
 
@@ -246,13 +288,6 @@ p {
     margin-bottom: 20px;
 }
 
-.tab-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.tab-button,
 .primary-link {
     border: 0;
     border-radius: 999px;
@@ -264,11 +299,27 @@ p {
     padding: 9px 14px;
 }
 
-.tab-button.active,
-.tab-button:hover,
 .primary-link {
     background: var(--accent);
     color: #07130d;
+}
+
+.detail-stack {
+    min-width: 0;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.wide-panel {
+    grid-column: 1 / -1;
+}
+
+.detail-panel h3 {
+    margin-top: 0;
 }
 
 .simple-list,
@@ -312,6 +363,10 @@ p {
     color: var(--danger);
 }
 
+.hidden {
+    display: none;
+}
+
 .error-page {
     min-height: 100vh;
     display: grid;
@@ -340,6 +395,8 @@ p {
 
     .artist-hero,
     .artist-layout,
+    .filter-panel,
+    .detail-grid,
     .stats {
         grid-template-columns: 1fr;
     }

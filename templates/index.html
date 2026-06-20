@@ -31,18 +31,47 @@
         <section class="section-wrap">
             <div class="section-title">
                 <h2>Artists</h2>
-                <p>{{len .}} artists loaded from the API</p>
+                <p><span id="artist-count">{{len .}}</span> artists shown from the API</p>
             </div>
+
+            <form class="filter-panel" id="artist-filters" aria-label="Filter artists">
+                <label class="search-field">
+                    <span>Search</span>
+                    <input id="artist-search" type="search" placeholder="Search artists or members">
+                </label>
+
+                <label>
+                    <span>Created</span>
+                    <select id="creation-filter">
+                        <option value="all">All years</option>
+                        <option value="before-1980">Before 1980</option>
+                        <option value="1980-1999">1980 - 1999</option>
+                        <option value="2000-2009">2000 - 2009</option>
+                        <option value="2010-plus">2010+</option>
+                    </select>
+                </label>
+
+                <label>
+                    <span>Members</span>
+                    <select id="members-filter">
+                        <option value="all">Any size</option>
+                        <option value="solo">Solo</option>
+                        <option value="small">2 - 4</option>
+                        <option value="large">5+</option>
+                    </select>
+                </label>
+            </form>
 
             <div class="artist-grid">
                 {{range .}}
-                <article class="artist-card">
+                <article class="artist-card" data-created="{{.CreationDate}}" data-members="{{len .Members}}" data-search="{{.Name}} {{range .Members}}{{.}} {{end}}">
                     <a class="artist-link" href="/artist/{{.ID}}" aria-label="Open {{.Name}}">
                         <img src="{{.Image}}" alt="{{.Name}}">
                         <div class="artist-card-body">
                             <h3>{{.Name}}</h3>
                             <p>Since {{.CreationDate}}</p>
                             <span>{{.FirstAlbum}}</span>
+                            <small>{{len .Members}} members</small>
                         </div>
                     </a>
                 </article>
@@ -50,6 +79,7 @@
                 <p class="empty-state">No artists are available right now.</p>
                 {{end}}
             </div>
+            <p class="empty-state hidden" id="no-results">No artists match these filters.</p>
         </section>
     </main>
 </body>
