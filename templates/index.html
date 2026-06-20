@@ -5,23 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Groupie Tracker</title>
     <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/main.js" defer></script>
 </head>
 <body>
+    <header class="site-header">
+        <a class="brand" href="/">Groupie Tracker</a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="/">Artists</a>
+            <a href="/artists">JSON</a>
+        </nav>
+    </header>
+
     <main>
-        <h1>Groupie Tracker Artist</h1>
-        <!-- <h1>Selection</h1> -->
-        <div class="artists-grid">
-            {{range .}}
-            <a href="/artist/{{.ID}}">
-                <div class="card">
-                    <img src="{{.Image}}" alt="{{.Name}}" />
-                    <h3>{{.Name}}</h3>
-                    <h4>Created in {{.CreationDate}}</h4>
-                </div>
-            </a>
-            {{end}}
-        </div>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Live music data</p>
+                <h1>Explore artists, albums, dates and tour stops.</h1>
+                <p>
+                    Browse the Groupie Tracker catalog and open any artist to see their
+                    members, first album and concert information.
+                </p>
+            </div>
+        </section>
+
+        <section class="section-wrap">
+            <div class="section-title">
+                <h2>Artists</h2>
+                <p>{{len .}} artists loaded from the API</p>
+            </div>
+
+            <div class="artist-grid">
+                {{range .}}
+                <article class="artist-card">
+                    <a class="artist-link" href="/artist/{{.ID}}" aria-label="Open {{.Name}}">
+                        <img src="{{.Image}}" alt="{{.Name}}">
+                        <div class="artist-card-body">
+                            <h3>{{.Name}}</h3>
+                            <p>Since {{.CreationDate}}</p>
+                            <span>{{.FirstAlbum}}</span>
+                        </div>
+                    </a>
+                </article>
+                {{else}}
+                <p class="empty-state">No artists are available right now.</p>
+                {{end}}
+            </div>
+        </section>
     </main>
-    <script src="/static/js/main.js"></script>
 </body>
 </html>

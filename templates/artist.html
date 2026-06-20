@@ -3,51 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{.Name}} — Groupie Tracker</title>
+    <title>{{.Name}} | Groupie Tracker</title>
     <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/main.js" defer></script>
 </head>
 <body>
+    <header class="site-header">
+        <a class="brand" href="/">Groupie Tracker</a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="/">Artists</a>
+            <a href="/artists">JSON</a>
+        </nav>
+    </header>
+
     <main>
-        <a href="/">← Back</a>
-
-        <div class="artist-hero">
-            <img src="{{.Image}}" alt="{{.Name}}" />
-            <h1>{{.Name}}</h1>
-            <p>Created in {{.CreationDate}}</p>
-            <p>First album: {{.FirstAlbum}}</p>
-        </div>
-
-        <div class="artist-categories">
-            <button class="category-btn" data-section="members">Members</button>
-            <button class="category-btn" data-section="locations">Locations</button>
-            <button class="category-btn" data-section="dates">Dates</button>
-            <button class="category-btn" data-section="relations">Relations</button>
-        </div>
-
-        <section class="artist-section" id="members">
-            <h2>Members</h2>
-            <ul class="section-list"></ul>
+        <section class="artist-hero" data-artist-id="{{.ID}}">
+            <img class="artist-photo" src="{{.Image}}" alt="{{.Name}}">
+            <div class="artist-summary">
+                <a class="back-link" href="/">Back to artists</a>
+                <h1>{{.Name}}</h1>
+                <dl class="stats">
+                    <div>
+                        <dt>Created</dt>
+                        <dd>{{.CreationDate}}</dd>
+                    </div>
+                    <div>
+                        <dt>First album</dt>
+                        <dd>{{.FirstAlbum}}</dd>
+                    </div>
+                    <div>
+                        <dt>Members</dt>
+                        <dd>{{len .Members}}</dd>
+                    </div>
+                </dl>
+            </div>
         </section>
 
-        <section class="artist-section" id="locations">
-            <h2>Locations</h2>
-            <ul class="section-list"></ul>
-        </section>
+        <section class="section-wrap artist-layout">
+            <aside class="panel">
+                <h2>Members</h2>
+                <ul class="simple-list">
+                    {{range .Members}}
+                    <li>{{.}}</li>
+                    {{end}}
+                </ul>
+            </aside>
 
-        <section class="artist-section" id="dates">
-            <h2>Dates</h2>
-            <ul class="section-list"></ul>
-        </section>
-
-        <section class="artist-section" id="relations">
-            <h2>Relations</h2>
-            <ul class="section-list"></ul>
+            <section class="panel detail-panel">
+                <div class="panel-head">
+                    <div>
+                        <p class="eyebrow">API details</p>
+                        <h2 id="detail-title">Relations</h2>
+                    </div>
+                    <div class="tab-actions" aria-label="Artist data tabs">
+                        <button class="tab-button active" type="button" data-detail="relations">Relations</button>
+                        <button class="tab-button" type="button" data-detail="locations">Locations</button>
+                        <button class="tab-button" type="button" data-detail="dates">Dates</button>
+                    </div>
+                </div>
+                <div id="detail-output" class="detail-output" aria-live="polite">
+                    <p class="loading">Loading concert data...</p>
+                </div>
+            </section>
         </section>
     </main>
-    <button id="scroll-top" title="Back to top">↑</button>
-    <script>
-        const artistId = {{.ID}};
-    </script>
-    <script src="/static/js/main.js"></script>
 </body>
 </html>
