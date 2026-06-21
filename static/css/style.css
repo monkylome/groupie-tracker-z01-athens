@@ -201,6 +201,7 @@ p {
 .artist-card:hover {
     transform: translateY(-4px);
     border-color: rgba(53, 208, 127, 0.7);
+    box-shadow: 4px 4px 8px rgba(160, 160, 160, 0.486);
 }
 
 .artist-link {
