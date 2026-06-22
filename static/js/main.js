@@ -1,76 +1,122 @@
-document.querySelectorAll(".category-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-        var section = btn.dataset.section;
-
-        // Reset all lists and show only the requested
-        document.querySelectorAll(".section-list").forEach(function(list) {
-            list.innerHTML = "";
-        });
-
-        // // Show ONLY the requested section without the others
-        // document.querySelectorAll(".artist-section").forEach(function(item) {
-        //     item.style.display = item.id === section ? "block" : "none";
-        // });
-        
-        document.getElementById(section).scrollIntoView({ behavior: "smooth" });
-        
-        fetch("/artist/" + artistId + "/" + section)
-            .then(function(response) {
-                return response.json();
-            })
-            .then(function(data) {
-                renderSection(section, data);
-            });
-    });
-});
-
-
-function renderSection(section, data) {
-    var list = document.querySelector("#" + section + " .section-list");
-    list.innerHTML = "";
-    if (section === "relations") {
-        Object.entries(data).forEach(function(entry) {
-            var location = entry[0];
-            var dates = entry[1];
-            var li = document.createElement("li");
-            li.textContent = formatLocation(location) + " → " + dates.join(", ");
-            list.appendChild(li);
-        });
-        return;
-    }
-
-    data.forEach(function(item) {
-        var li = document.createElement("li");
-        li.textContent = section === "locations" ? formatLocation(item) : item.replace("*", "");
-        list.appendChild(li);
-    });
-}
+const artistHero = document.querySelector(".artist-hero");
+const artistCards = document.querySelectorAll(".artist-card");
+const artistSearch = document.querySelector("#artist-search");
+const creationFilter = document.querySelector("#creation-filter");
+const membersFilter = document.querySelector("#members-filter");
+const artistCount = document.querySelector("#artist-count");
+const noResults = document.querySelector("#no-results");
 
 function formatLocation(raw) {
-    var lastDash = raw.lastIndexOf("-");
-    var city = raw.slice(0, lastDash).replace(/_/g, " ").replace(/-/g, " ");
-    var country = raw.slice(lastDash + 1).replace(/_/g, " ");
+    const lastDash = raw.lastIndexOf("-");
 
-    city = toTitleCase(city);
-    country = country.length <= 3 ? country.toUpperCase() : toTitleCase(country);
-
-    return city + " (" + country + ")";
-}
-
-function toTitleCase(str) {
-    return str.replace(/\b\w/g, function(c) { return c.toUpperCase(); });
-}
-
-var scrollBtn = document.getElementById("scroll-top");
-
-window.addEventListener("scroll", function() {
-    if (window.scrollY > 300) {
-        scrollBtn.classList.add("visible");
-    } else {
-        scrollBtn.classList.remove("visible");
+    if (lastDash === -1) {
+        return toTitleCase(raw.replaceAll("_", " "));
     }
-});
 
-scrollBtn.addEventListener("click", function() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-});
+    const city = raw.slice(0, lastDash).replaceAll("_", " ").replaceAll("-", " ");
+    const country = raw.slice(lastDash + 1).replaceAll("_", " ");
+    const countryName = country.length <= 3 ? country.toUpperCase() : toTitleCase(country);
+
+    return `${toTitleCase(city)}, ${countryName}`;
+}
+
+function toTitleCase(value) {
+    return value.replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function listMarkup(items, formatter) {
+    if (!items || items.length === 0) {
+        return "<p class=\"empty-state\">No data found.</p>";
+    }
+
+    return `
+        <ul class="detail-list">
+            ${items.map((item) => `<li>${formatter ? formatter(item) : item.replace("*", "")}</li>`).join("")}
+        </ul>
+    `;
+}
+
+function relationsMarkup(relations) {
+    const entries = Object.entries(relations || {});
+
+    if (entries.length === 0) {
+        return "<p class=\"empty-state\">No relations found.</p>";
+    }
+
+    return entries.map(([location, dates]) => `
+        <div class="relation-row">
+            <strong>${formatLocation(location)}</strong>
+            <span>${dates.map((date) => date.replace("*", "")).join(", ")}</span>
+        </div>
+    `).join("");
+}
+
+async function loadArtistDetail(detail, output, render) {
+    const artistID = artistHero.dataset.artistId;
+
+    try {
+        const response = await fetch(`/artist/${artistID}/${detail}`);
+
+        if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        const data = await response.json();
+        output.innerHTML = render(data);
+    } catch (error) {
+        output.innerHTML = "<p class=\"error-text\">Could not load this artist data.</p>";
+    }
+}
+
+function matchesCreationFilter(year, filter) {
+    if (filter === "before-1980") return year < 1980;
+    if (filter === "1980-1999") return year >= 1980 && year <= 1999;
+    if (filter === "2000-2009") return year >= 2000 && year <= 2009;
+    if (filter === "2010-plus") return year >= 2010;
+    return true;
+}
+
+function matchesMembersFilter(count, filter) {
+    if (filter === "solo") return count === 1;
+    if (filter === "small") return count >= 2 && count <= 4;
+    if (filter === "large") return count >= 5;
+    return true;
+}
+
+function filterArtists() {
+    const query = artistSearch.value.trim().toLowerCase();
+    const creationValue = creationFilter.value;
+    const membersValue = membersFilter.value;
+    let visibleCount = 0;
+
+    artistCards.forEach((card) => {
+        const text = card.dataset.search.toLowerCase();
+        const created = Number(card.dataset.created);
+        const members = Number(card.dataset.members);
+        const isVisible = text.includes(query)
+            && matchesCreationFilter(created, creationValue)
+            && matchesMembersFilter(members, membersValue);
+
+        card.classList.toggle("hidden", !isVisible);
+
+        if (isVisible) visibleCount++;
+    });
+
+    artistCount.textContent = visibleCount;
+    noResults.classList.toggle("hidden", visibleCount !== 0);
+}
+
+if (artistCards.length > 0 && artistSearch && creationFilter && membersFilter) {
+    [artistSearch, creationFilter, membersFilter]
+        .forEach((control) => control.addEventListener("input", filterArtists));
+}
+
+if (artistHero) {
+    const locationsOutput = document.querySelector("#locations-output");
+    const datesOutput = document.querySelector("#dates-output");
+    const relationsOutput = document.querySelector("#relations-output");
+
+    loadArtistDetail("locations", locationsOutput, (data) => listMarkup(data, formatLocation));
+    loadArtistDetail("dates", datesOutput, (data) => listMarkup(data));
+    loadArtistDetail("relations", relationsOutput, relationsMarkup);
+}

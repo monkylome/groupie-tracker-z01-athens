@@ -49,6 +49,14 @@ func cacheAPI() error {
 	return nil
 }
 
+// Check if the Method from *http.Request is the correct "GET"
+func checkMethod(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		render405(w)
+		return
+	}
+}
+
 // RegisterRoutes connects project URLs to their handlers.
 // main.go calls this once when the server is created.
 func RegisterRoutes(mux *http.ServeMux) {
@@ -72,6 +80,8 @@ func RegisterRoutes(mux *http.ServeMux) {
 
 // homeHandler serves the homepage template with artist data.
 func homeHandler(w http.ResponseWriter, r *http.Request) {
+	checkMethod(w, r)
+
 	if r.URL.Path != "/" {
 		render404(w)
 		return
@@ -92,6 +102,7 @@ func getArtistByID(id int) *models.Artist {
 
 // artistsHandler returns all artists as JSON.
 func artistsHandler(w http.ResponseWriter, r *http.Request) {
+	checkMethod(w, r)
 	if r.URL.Path != "/artists" {
 		render404(w)
 		return
@@ -179,16 +190,19 @@ func artistRelationsHandler(w http.ResponseWriter, r *http.Request) {
 
 // locationsHandler returns all locations from cache as JSON.
 func locationsHandler(w http.ResponseWriter, r *http.Request) {
+	checkMethod(w, r)
 	writeJSON(w, cache.Locations)
 }
 
 // datesHandler returns all dates from cache as JSON.
 func datesHandler(w http.ResponseWriter, r *http.Request) {
+	checkMethod(w, r)
 	writeJSON(w, cache.Dates)
 }
 
 // relationHandler returns all relations from cache as JSON.
 func relationHandler(w http.ResponseWriter, r *http.Request) {
+	checkMethod(w, r)
 	writeJSON(w, cache.Relations)
 }
 

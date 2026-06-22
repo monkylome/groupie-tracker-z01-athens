@@ -33,3 +33,12 @@ func render500(w http.ResponseWriter) {
 	}
 	tmpl.Execute(w, nil)
 }
+
+func render405(w http.ResponseWriter) {
+	w.WriteHeader(http.StatusMethodNotAllowed)
+	tmpl, err := template.ParseFiles("templates/405.html")
+	if err != nil {
+		http.Error(w, "Method not Allowed", http.StatusMethodNotAllowed)
+	}
+	tmpl.Execute(w, nil)
+}
