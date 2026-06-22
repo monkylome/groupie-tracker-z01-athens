@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"bytes"
 	"html/template"
 	"net/http"
 )
@@ -11,7 +12,16 @@ func renderTemplate(w http.ResponseWriter, tmplFile string, data any) {
 		render500(w)
 		return
 	}
-	tmpl.Execute(w, data)
+
+	var output bytes.Buffer
+	if err := tmpl.Execute(&output, data); err != nil {
+		render500(w)
+		return
+	}
+
+	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	output.WriteTo(w)
 }
 
 func render404(w http.ResponseWriter) {

@@ -16,3 +16,4 @@ For the frontend, include a search/filter area on the artist index, show artist 
 Refine filters with a custom select arrow and keep the artist details page uniform, with all content visible and no internal panel scrolling.
 For the artist page, avoid sidebars and separate category cards; show members, relations, dates, and locations together inside one full-width details board.
 Keep CSS and JavaScript concise by removing unused rules and duplication without changing appearance, API calls, or behavior.
+Template rendering must return a real 500 response for both parse and execution failures, without sending a partial page first.
