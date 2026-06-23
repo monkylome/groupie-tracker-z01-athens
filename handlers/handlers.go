@@ -49,12 +49,14 @@ func cacheAPI() error {
 	return nil
 }
 
-// Check if the Method from *http.Request is the correct "GET"
-func checkMethod(w http.ResponseWriter, r *http.Request) {
+// checkMethod reports whether the request uses GET.
+// If not, it writes a 405 response and returns false so the caller can stop.
+func checkMethod(w http.ResponseWriter, r *http.Request) bool {
 	if r.Method != http.MethodGet {
 		render405(w)
-		return
+		return false
 	}
+	return true
 }
 
 // RegisterRoutes connects project URLs to their handlers.
@@ -80,7 +82,9 @@ func RegisterRoutes(mux *http.ServeMux) {
 
 // homeHandler serves the homepage template with artist data.
 func homeHandler(w http.ResponseWriter, r *http.Request) {
-	checkMethod(w, r)
+	if !checkMethod(w, r) {
+		return
+	}
 
 	if r.URL.Path != "/" {
 		render404(w)
@@ -102,7 +106,9 @@ func getArtistByID(id int) *models.Artist {
 
 // artistsHandler returns all artists as JSON.
 func artistsHandler(w http.ResponseWriter, r *http.Request) {
-	checkMethod(w, r)
+	if !checkMethod(w, r) {
+		return
+	}
 	if r.URL.Path != "/artists" {
 		render404(w)
 		return
@@ -112,6 +118,9 @@ func artistsHandler(w http.ResponseWriter, r *http.Request) {
 
 // artistHandler serves the artist page template for a single artist.
 func artistHandler(w http.ResponseWriter, r *http.Request) {
+	if !checkMethod(w, r) {
+		return
+	}
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil {
 		render404(w)
@@ -127,6 +136,9 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 
 // artistMembersHandler returns the members of a single artist as JSON.
 func artistMembersHandler(w http.ResponseWriter, r *http.Request) {
+	if !checkMethod(w, r) {
+		return
+	}
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil {
 		render404(w)
@@ -142,6 +154,9 @@ func artistMembersHandler(w http.ResponseWriter, r *http.Request) {
 
 // artistLocationsHandler returns the locations of a single artist as JSON.
 func artistLocationsHandler(w http.ResponseWriter, r *http.Request) {
+	if !checkMethod(w, r) {
+		return
+	}
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil {
 		render404(w)
@@ -158,6 +173,9 @@ func artistLocationsHandler(w http.ResponseWriter, r *http.Request) {
 
 // artistDatesHandler returns the concert dates of a single artist as JSON.
 func artistDatesHandler(w http.ResponseWriter, r *http.Request) {
+	if !checkMethod(w, r) {
+		return
+	}
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil {
 		render404(w)
@@ -174,6 +192,9 @@ func artistDatesHandler(w http.ResponseWriter, r *http.Request) {
 
 // artistRelationsHandler returns the date-location relations of a single artist as JSON.
 func artistRelationsHandler(w http.ResponseWriter, r *http.Request) {
+	if !checkMethod(w, r) {
+		return
+	}
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil {
 		render404(w)
@@ -190,19 +211,25 @@ func artistRelationsHandler(w http.ResponseWriter, r *http.Request) {
 
 // locationsHandler returns all locations from cache as JSON.
 func locationsHandler(w http.ResponseWriter, r *http.Request) {
-	checkMethod(w, r)
+	if !checkMethod(w, r) {
+		return
+	}
 	writeJSON(w, cache.Locations)
 }
 
 // datesHandler returns all dates from cache as JSON.
 func datesHandler(w http.ResponseWriter, r *http.Request) {
-	checkMethod(w, r)
+	if !checkMethod(w, r) {
+		return
+	}
 	writeJSON(w, cache.Dates)
 }
 
 // relationHandler returns all relations from cache as JSON.
 func relationHandler(w http.ResponseWriter, r *http.Request) {
-	checkMethod(w, r)
+	if !checkMethod(w, r) {
+		return
+	}
 	writeJSON(w, cache.Relations)
 }
 
