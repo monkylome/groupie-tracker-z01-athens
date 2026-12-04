@@ -1,9 +1,11 @@
 package handlers
 
 import (
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
 )
 
@@ -86,5 +88,36 @@ func TestInvalidRouteReturnsNotFound(t *testing.T) {
 
 	if rec.Code != http.StatusNotFound {
 		t.Fatalf("expected status 404, got %d", rec.Code)
+	}
+}
+
+// TestArtistRejectsNonGet checks that a non-GET method is rejected on /artist/{id}.
+// This route only reads data, so anything other than GET must return 405.
+func TestArtistRejectsNonGet(t *testing.T) {
+	req := httptest.NewRequest(http.MethodPost, "/artist/1", nil)
+	rec := httptest.NewRecorder()
+
+	artistHandler(rec, req)
+
+	if rec.Code != http.StatusMethodNotAllowed {
+		t.Fatalf("expected status 405, got %d", rec.Code)
+	}
+}
+
+// TestHomeRejectsNonGetCleanly checks that a rejected method does not also
+// serve the homepage body. The 405 response must not contain the artist grid.
+func TestHomeRejectsNonGetCleanly(t *testing.T) {
+	req := httptest.NewRequest(http.MethodPost, "/", nil)
+	rec := httptest.NewRecorder()
+
+	homeHandler(rec, req)
+
+	if rec.Code != http.StatusMethodNotAllowed {
+		t.Fatalf("expected status 405, got %d", rec.Code)
+	}
+
+	body, _ := io.ReadAll(rec.Body)
+	if strings.Contains(string(body), "artist-grid") {
+		t.Fatalf("405 response should not contain the homepage body")
 	}
 }

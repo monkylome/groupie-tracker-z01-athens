@@ -2,6 +2,8 @@ package handlers
 
 import (
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -52,6 +54,37 @@ func TestRender500ReturnsServerError(t *testing.T) {
 	}
 	if !strings.Contains(rec.Body.String(), "500") {
 		t.Fatal("expected '500' in response body")
+	}
+}
+
+// TestRenderTemplateReturns500OnExecuteError checks failures that happen after
+// a template parses successfully but cannot render the provided data.
+func TestRenderTemplateReturns500OnExecuteError(t *testing.T) {
+	tmplFile := filepath.Join(t.TempDir(), "broken.html")
+	if err := os.WriteFile(tmplFile, []byte(`before {{.MissingField}}`), 0o600); err != nil {
+		t.Fatalf("failed to create test template: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	renderTemplate(rec, tmplFile, struct{}{})
+
+	if rec.Code != 500 {
+		t.Fatalf("expected status 500, got %d", rec.Code)
+	}
+	if strings.Contains(rec.Body.String(), "before") {
+		t.Fatal("expected no partial template output before the 500 page")
+	}
+}
+
+func TestRenderTemplateReturns500OnMissingFile(t *testing.T) {
+	rec := httptest.NewRecorder()
+	renderTemplate(rec, filepath.Join(t.TempDir(), "missing.html"), nil)
+
+	if rec.Code != 500 {
+		t.Fatalf("expected status 500, got %d", rec.Code)
+	}
+	if !strings.Contains(rec.Body.String(), "500") {
+		t.Fatal("expected the 500 error page")
 	}
 }
 
